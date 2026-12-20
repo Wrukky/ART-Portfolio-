@@ -1,187 +1,1002 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wrukii – Art portfolio</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#12051c;--paper:#fff7e8;--glow:#ff3d9a;--pink:#ff3d9a;--lime:#c6ff00;--cyan:#19e3ff;--sun:#ffc400;--vio:#7a2cff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-behavior:smooth}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;background:var(--ink);color:var(--paper);font:400 1.05rem/1.6 'DM Sans',system-ui,sans-serif;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(40% 35% at 20% 15%,var(--glow),transparent 70%),radial-gradient(35% 40% at 85% 70%,var(--vio),transparent 70%),radial-gradient(30% 30% at 50% 100%,var(--cyan),transparent 70%);opacity:.4;transform:translateZ(0)}
-.disp{font-family:'Bagel Fat One','DM Sans',sans-serif;font-weight:400}
-header.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;padding:4rem 1rem 3rem;overflow:hidden}
-h1{margin:0;font-size:clamp(4.5rem,25vw,17rem);line-height:.9;letter-spacing:-.02em;background:linear-gradient(100deg,var(--pink),var(--sun),var(--lime),var(--cyan),var(--vio),var(--pink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 14s linear infinite;position:relative;z-index:2}
-@keyframes flow{to{background-position:300% 0}}
-.hero p{position:relative;z-index:2;max-width:30ch;margin:1.2rem auto 0;font-size:clamp(1.1rem,2.6vw,1.5rem);font-weight:500}
-.hero .go{position:relative;z-index:2;display:inline-block;margin-top:1.6rem;padding:.8rem 1.6rem;border-radius:99px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none;box-shadow:5px 5px 0 var(--pink);transition:transform .15s,box-shadow .15s}
-.hero .go:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--pink)}
-.st{position:absolute;z-index:1;width:clamp(90px,18vw,230px);border:5px solid var(--paper);border-radius:18px;box-shadow:8px 8px 0 var(--c,#000);transform:rotate(var(--r));animation:bob 7s ease-in-out infinite alternate}
-.st:nth-of-type(even){animation-delay:-3s}
-@keyframes bob{to{transform:rotate(calc(var(--r) * -.6)) translateY(-14px)}}
-.band{overflow:hidden;background:var(--sun);color:var(--ink);transform:rotate(-1.5deg);margin:0 -2rem;padding:.5rem 0;border-block:4px solid var(--ink)}
-.band div{display:flex;gap:2rem;width:max-content;animation:mq 30s linear infinite;font-size:1.6rem}
-@keyframes mq{to{transform:translateX(-50%)}}
-main{max-width:1300px;margin:0 auto;padding:4rem 1rem}
-.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.2rem;margin-bottom:2rem}
-h2{margin:0;font-size:clamp(2.2rem,6vw,4rem);line-height:1}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem}
-.chips button{font:700 .95rem 'DM Sans',sans-serif;color:var(--paper);background:transparent;border:2px solid var(--paper);border-radius:99px;padding:.45rem 1rem;cursor:pointer;transition:.15s}
-.chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff;transform:rotate(-2deg)}
-.grid{display:flex;gap:1.4rem;align-items:flex-start}
-.col{flex:1;min-width:0}
-.grid figure{margin:0 0 1.6rem}
-.grid button{display:block;width:100%;padding:0;border:4px solid var(--paper);border-radius:22px;overflow:hidden;background:#000;cursor:zoom-in;transition:transform .2s,box-shadow .2s;box-shadow:0 0 0 var(--c)}
-.grid figure:nth-child(3n+2) button{border-radius:60px 14px 60px 14px}
-.grid figure:nth-child(3n) button{border-radius:14px 60px 14px 60px}
-.grid button:hover{transform:translate(-5px,-5px) rotate(-.6deg);box-shadow:10px 10px 0 var(--c)}
-.grid img{display:block;width:100%;height:auto}
-.about{display:grid;gap:2rem;grid-template-columns:1fr;padding:4rem 1rem 5rem;max-width:1100px;margin:0 auto;align-items:center}
-@media(min-width:800px){.about{grid-template-columns:1.2fr 1fr}}
-.about p{font-size:1.25rem;max-width:42ch}
-.links{display:flex;flex-direction:column;gap:.8rem}
-.links a{color:var(--ink);background:var(--cyan);text-decoration:none;font-weight:700;padding:1rem 1.3rem;border-radius:16px;box-shadow:6px 6px 0 var(--vio);transition:.15s}
-.links a:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--vio)}
-footer{text-align:center;padding:2rem 1rem;opacity:.6;font-size:.9rem}
-#lb{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(10,2,18,.92);padding:1rem}
-#lb.on{display:grid}
-#lb img{max-width:100%;max-height:85vh;border:5px solid var(--paper);border-radius:20px;box-shadow:12px 12px 0 var(--c)}
-.nav{position:absolute;top:50%;width:3.2rem;height:3.2rem;border-radius:50%;border:0;background:var(--lime);color:var(--ink);font-size:1.5rem;font-weight:700;cursor:pointer;transform:translateY(-50%);box-shadow:3px 3px 0 var(--pink)}
-#prev{left:.6rem}#next{right:.6rem}
-#x{position:absolute;top:.8rem;right:.8rem;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--pink);color:#fff;font-size:1.4rem;cursor:pointer}
-.pop{will-change:transform,opacity;backface-visibility:hidden;opacity:0;transform:translateY(70px) scale(.8) rotate(var(--pr,-3deg));transition:opacity .45s ease,transform .8s cubic-bezier(.34,1.56,.64,1);transition-delay:var(--d,0s)}
-.pop.in{opacity:1;transform:none}
-button:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STUDIO // ARCHIVE — Digital Character & Concept Art Portfolio</title>
+
+  <!-- Google Fonts: Syne (Display), Space Grotesk (Subheadings/Mono), Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            grotesk: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            card: '#121216',
+            cardHover: '#18181f',
+            borderSubtle: '#22222a',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Ambient Grain/Glow Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+
+    /* Subtle radial ambient glow behind hero */
+    .ambient-glow {
+      background: radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.14), transparent 40%),
+                  radial-gradient(circle at 80% 25%, rgba(225, 29, 72, 0.14), transparent 45%),
+                  radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.08), transparent 50%);
+    }
+
+    /* Card hover illumination */
+    .art-card {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.38s ease,
+                  opacity 0.3s ease;
+    }
+    .art-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(245, 158, 11, 0.45);
+      box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.85),
+                  0 0 28px -6px rgba(245, 158, 11, 0.18);
+    }
+
+    .art-card img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .art-card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Filter animation */
+    @keyframes fadeScaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .animate-card-in {
+      animation: fadeScaleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Lightbox image zoom state */
+    .lightbox-zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+    .lightbox-unzoomed {
+      transform: scale(1);
+      cursor: zoom-in;
+    }
+  </style>
 </head>
-<body>
-<header class="hero">
-  <img class="st" id="s0" style="left:4%;top:12%;--r:-9deg" alt="">
-  <img class="st" id="s1" style="right:5%;top:8%;--r:7deg" alt="">
-  <img class="st" id="s2" style="left:8%;bottom:7%;--r:6deg" alt="">
-  <img class="st" id="s3" style="right:7%;bottom:9%;--r:-6deg" alt="">
-  <div>
-    <h1 class="disp">Wrukii</h1>
-    <p>Loud colors, odd little worlds and characters with attitude.</p>
-    <a class="go" href="#work">See the work</a>
+<body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-[#18181f]/95 border border-amber-500/40 text-sm text-zinc-100 shadow-2xl backdrop-blur-md translate-y-24 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+    <span id="toastMessage">Copied to clipboard!</span>
   </div>
-</header>
-<div class="band disp" aria-hidden="true"><div id="mq"></div></div>
-<main id="work">
-  <div class="top">
-    <h2 class="disp">Loud on<br>purpose</h2>
-    <div class="chips" id="chips" role="group" aria-label="Filter artwork"></div>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <header class="sticky top-0 z-40 w-full bg-[#09090b]/80 backdrop-blur-xl border-b border-white/[0.07]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand / Artist Name -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-rose-600 to-cyan-500 p-[1.5px] shadow-lg shadow-amber-500/10">
+          <div class="w-full h-full rounded-[10px] bg-obsidian flex items-center justify-center font-display font-extrabold text-sm tracking-tighter text-white group-hover:text-amber-400 transition-colors">
+            SA
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <span id="navBrandName" class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white leading-none">
+            STUDIO // ARCHIVE
+          </span>
+          <span id="navHandle" class="font-grotesk text-[11px] uppercase tracking-widest text-zinc-400 mt-0.5">
+            @character.vault
+          </span>
+        </div>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#work" class="hover:text-white transition-colors">Selected Works</a>
+        <a href="#capabilities" class="hover:text-white transition-colors">Style &amp; Process</a>
+        <a href="#contact" class="hover:text-white transition-colors">Contact &amp; Collabs</a>
+      </nav>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-xs sm:text-sm font-grotesk font-bold text-zinc-950 shadow-lg shadow-rose-600/20 transition-all"
+        >
+          Hire / Collab
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative ambient-glow pt-14 pb-12 sm:pt-20 sm:pb-16 border-b border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl">
+        <!-- Availability Pill -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 mb-6">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          <span id="heroBadgeText" class="font-grotesk text-xs font-medium tracking-wider uppercase text-zinc-300">
+            Available for Character Commissions &amp; NFT / IP Art Direction
+          </span>
+        </div>
+
+        <!-- Main Display Title -->
+        <h1 id="heroTitle" class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.05]">
+          Bold Characters.<br />
+          <span class="bg-gradient-to-r from-amber-400 via-rose-500 to-cyan-400 bg-clip-text text-transparent">
+            Electric Worlds.
+          </span>
+        </h1>
+
+        <!-- Editable Artist Bio -->
+        <p id="heroBio" class="mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
+          Digital illustrator and character designer crafting high-contrast avatars, expressive street-pop figures, and stylized key art built for Web3 collections, gaming IPs, and visual storytelling.
+        </p>
+
+        <!-- Stats / Quick Metrics Strip -->
+        <div class="mt-8 pt-8 border-t border-white/[0.07] grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">10</div>
+            <div class="font-grotesk text-xs uppercase tracking-wider text-zinc-500 mt-1">Curated Pieces</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-amber-400">04</div>
+            <div class="font-grotesk text-xs uppercase tracking-wider text-zinc-500 mt-1">Art Disciplines</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-rose-400">100%</div>
+            <div class="font-grotesk text-xs uppercase tracking-wider text-zinc-500 mt-1">Original Line &amp; Color</div>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-cyan-400">4K+</div>
+            <div class="font-grotesk text-xs uppercase tracking-wider text-zinc-500 mt-1">Master Resolution</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <main id="work" class="py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header & Interactive Filter Pills -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-grotesk text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">
+            01 // Curated Exhibition
+          </span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1.5">
+            Character &amp; Concept Archive
+          </h2>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div id="filterBar" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter artworks by category">
+          <button
+            type="button"
+            data-filter="All"
+            class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-grotesk font-semibold transition-all cursor-pointer bg-amber-500 text-zinc-950 shadow-lg shadow-amber-500/20"
+          >
+            All (10)
+          </button>
+          <button
+            type="button"
+            data-filter="Character Design"
+            class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-grotesk font-semibold transition-all cursor-pointer bg-card hover:bg-cardHover text-zinc-300 border border-white/10"
+          >
+            Character Design
+          </button>
+          <button
+            type="button"
+            data-filter="NFT & Pop Art"
+            class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-grotesk font-semibold transition-all cursor-pointer bg-card hover:bg-cardHover text-zinc-300 border border-white/10"
+          >
+            NFT &amp; Pop Art
+          </button>
+          <button
+            type="button"
+            data-filter="Avatars & PFP"
+            class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-grotesk font-semibold transition-all cursor-pointer bg-card hover:bg-cardHover text-zinc-300 border border-white/10"
+          >
+            Avatars &amp; PFP
+          </button>
+          <button
+            type="button"
+            data-filter="Action & Cyber"
+            class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-grotesk font-semibold transition-all cursor-pointer bg-card hover:bg-cardHover text-zinc-300 border border-white/10"
+          >
+            Action &amp; Cyber
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Masonry-Style Art Grid -->
+      <div id="artGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Artwork cards are dynamically rendered from the verified 10-item catalog -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Style, Process & Capabilities Section -->
+  <section id="capabilities" class="py-16 sm:py-24 border-t border-white/[0.06] bg-[#0c0c0f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-12">
+        <span class="font-grotesk text-xs uppercase tracking-[0.2em] text-rose-400 font-semibold">
+          02 // Capabilities &amp; Craft
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1.5">
+          Built for Distinct Visual Identity
+        </h2>
+        <p class="mt-3 text-zinc-400 text-sm sm:text-base leading-relaxed">
+          From single hero character concepts to modular trait ecosystems ready for generative deployment, every piece balances bold silhouette readability with vibrant color theory.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Capability 1 -->
+        <div class="p-6 rounded-2xl bg-card border border-white/[0.07] hover:border-amber-500/30 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+          </div>
+          <h3 class="font-grotesk font-bold text-lg text-white">Character Design</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Original mascots, stylized heroes, expression sheets, and lore-driven personalities tailored to your brand or universe.
+          </p>
+        </div>
+
+        <!-- Capability 2 -->
+        <div class="p-6 rounded-2xl bg-card border border-white/[0.07] hover:border-rose-500/30 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+          </div>
+          <h3 class="font-grotesk font-bold text-lg text-white">Generative PFP Systems</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Layered, clash-tested trait libraries (headgear, eyewear, outfits, FX) engineered for 1K–10K NFT &amp; avatar drops.
+          </p>
+        </div>
+
+        <!-- Capability 3 -->
+        <div class="p-6 rounded-2xl bg-card border border-white/[0.07] hover:border-cyan-500/30 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="font-grotesk font-bold text-lg text-white">Key Art &amp; Posters</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            High-impact promotional illustrations with custom typography, halftone textures, chromatic glitch, and dynamic lighting.
+          </p>
+        </div>
+
+        <!-- Capability 4 -->
+        <div class="p-6 rounded-2xl bg-card border border-white/[0.07] hover:border-emerald-500/30 transition-colors">
+          <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <h3 class="font-grotesk font-bold text-lg text-white">Web3 &amp; Brand Worlds</h3>
+          <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
+            Cohesive visual direction bridging 1/1 collector editions, social banners, merch graphics, and interactive launch sites.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Social Hub Section -->
+  <footer id="contact" class="py-16 sm:py-24 border-t border-white/[0.06] relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-[#141419] via-[#121216] to-[#18141c] border border-white/10 p-8 sm:p-12 lg:p-16 relative overflow-hidden">
+        <!-- Decorative Corner Glow -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-rose-600/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-10">
+          <div class="max-w-xl">
+            <span class="font-grotesk text-xs uppercase tracking-[0.2em] text-cyan-400 font-semibold">
+              03 // Commissions &amp; Inquiries
+            </span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-white mt-2">
+              Let’s build your next iconic character.
+            </h2>
+            <p class="mt-4 text-zinc-400 text-sm sm:text-base leading-relaxed">
+              Reach out for 1/1 commissions, PFP collection art direction, or creative collaborations. Copy my email directly or connect across socials below.
+            </p>
+
+            <!-- One-Click Copy Email Box -->
+            <div class="mt-6 inline-flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-obsidian/90 border border-white/10">
+              <span id="contactEmailDisplay" class="px-3 py-1.5 font-grotesk text-sm text-zinc-200 select-all">
+                hello@studioarchive.art
+              </span>
+              <button
+                id="copyEmailBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-grotesk font-bold text-xs sm:text-sm transition-all cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Social Links Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 min-w-[280px] sm:min-w-[360px]">
+            <a
+              id="linkTwitter"
+              href="https://x.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-amber-500/40 transition-all group"
+            >
+              <div>
+                <div class="font-grotesk font-bold text-sm text-white group-hover:text-amber-400 transition-colors">X / Twitter</div>
+                <div id="twitterHandleText" class="text-xs text-zinc-400 mt-0.5">@character.vault</div>
+              </div>
+              <span class="text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all">↗</span>
+            </a>
+
+            <a
+              id="linkOpensea"
+              href="https://opensea.io"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-cyan-500/40 transition-all group"
+            >
+              <div>
+                <div class="font-grotesk font-bold text-sm text-white group-hover:text-cyan-400 transition-colors">OpenSea</div>
+                <div class="text-xs text-zinc-400 mt-0.5">1/1 &amp; Editions</div>
+              </div>
+              <span class="text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all">↗</span>
+            </a>
+
+            <a
+              id="linkInstagram"
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-rose-500/40 transition-all group"
+            >
+              <div>
+                <div class="font-grotesk font-bold text-sm text-white group-hover:text-rose-400 transition-colors">Instagram</div>
+                <div class="text-xs text-zinc-400 mt-0.5">WIPs &amp; Reels</div>
+              </div>
+              <span class="text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all">↗</span>
+            </a>
+
+            <button
+              id="copyHandleBtn"
+              type="button"
+              class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-emerald-500/40 transition-all group text-left cursor-pointer"
+            >
+              <div>
+                <div class="font-grotesk font-bold text-sm text-white group-hover:text-emerald-400 transition-colors">Copy Handle</div>
+                <div id="copyHandleSubtext" class="text-xs text-zinc-400 mt-0.5">@character.vault</div>
+              </div>
+              <span class="text-xs font-grotesk uppercase tracking-wider text-emerald-400">Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Line -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© <span id="currentYear"></span> <span id="footerBrandName">STUDIO // ARCHIVE</span>. All artwork &amp; character IP rights reserved.</p>
+        <p class="font-grotesk">Single-File Portfolio Edition • Ready for Vercel &amp; GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div
+    id="lightboxModal"
+    class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-2xl flex-col"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+  >
+    <!-- Top Bar -->
+    <div class="flex items-center justify-between px-4 sm:px-8 py-4 border-b border-white/10 bg-obsidian/70">
+      <div class="flex items-center gap-3">
+        <span id="lightboxIndex" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 font-grotesk font-bold text-xs text-amber-400">
+          01 / 10
+        </span>
+        <span id="lightboxCategoryTop" class="font-grotesk text-xs uppercase tracking-widest text-zinc-400">
+          Character Design
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Zoom Toggle -->
+        <button
+          id="lightboxZoomBtn"
+          type="button"
+          class="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 border border-white/10 transition-colors cursor-pointer"
+          title="Toggle Zoom (Z)"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+          </svg>
+        </button>
+
+        <!-- Close Button -->
+        <button
+          id="closeLightboxBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-rose-600 text-white font-grotesk text-xs font-semibold transition-colors cursor-pointer"
+          title="Close (Esc)"
+        >
+          <span>Close</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Lightbox Content Area -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
+      <!-- Image Stage -->
+      <div class="relative flex-1 flex items-center justify-center p-4 sm:p-8 overflow-hidden bg-[#060608] select-none">
+        <!-- Prev Button -->
+        <button
+          id="prevArtBtn"
+          type="button"
+          class="absolute left-3 sm:left-6 z-20 p-3 rounded-2xl bg-obsidian/85 hover:bg-amber-500 text-white hover:text-zinc-950 border border-white/15 shadow-xl transition-all cursor-pointer"
+          aria-label="Previous artwork"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <!-- Full Artwork Image -->
+        <div class="max-h-[65vh] lg:max-h-[82vh] max-w-full flex items-center justify-center overflow-hidden rounded-2xl">
+          <img
+            id="lightboxImage"
+            src=""
+            alt=""
+            class="max-h-[65vh] lg:max-h-[82vh] w-auto object-contain rounded-xl shadow-2xl transition-transform duration-300 lightbox-unzoomed"
+          />
+        </div>
+
+        <!-- Next Button -->
+        <button
+          id="nextArtBtn"
+          type="button"
+          class="absolute right-3 sm:right-6 z-20 p-3 rounded-2xl bg-obsidian/85 hover:bg-amber-500 text-white hover:text-zinc-950 border border-white/15 shadow-xl transition-all cursor-pointer"
+          aria-label="Next artwork"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Metadata Sidebar -->
+      <aside class="w-full lg:w-[390px] xl:w-[430px] border-t lg:border-t-0 lg:border-l border-white/10 bg-card p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 font-grotesk text-xs text-amber-400">
+            <span id="lightboxCategoryBadge">Category</span>
+          </div>
+
+          <h3 id="lightboxTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-4 leading-tight">
+            Artwork Title
+          </h3>
+
+          <p id="lightboxDescription" class="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
+            Artwork description goes here.
+          </p>
+
+          <!-- Technical Specs / Tags -->
+          <div class="mt-6 pt-6 border-t border-white/10 space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-zinc-500 font-grotesk uppercase tracking-wider">Asset File</span>
+              <span id="lightboxFilename" class="font-grotesk text-zinc-300 bg-obsidian px-2.5 py-1 rounded-md border border-white/10">file.png</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-zinc-500 font-grotesk uppercase tracking-wider">Medium</span>
+              <span id="lightboxMedium" class="text-zinc-200 font-medium">Digital Illustration &amp; FX</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-zinc-500 font-grotesk uppercase tracking-wider">Edition</span>
+              <span class="text-emerald-400 font-grotesk font-semibold">Portfolio Master // 1 of 1</span>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div id="lightboxTags" class="mt-6 flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Keyboard Hint & CTA -->
+        <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+          <span class="text-[11px] font-grotesk text-zinc-500">
+            Use <kbd class="px-1.5 py-0.5 rounded bg-obsidian border border-white/15 text-zinc-300">←</kbd>
+            <kbd class="px-1.5 py-0.5 rounded bg-obsidian border border-white/15 text-zinc-300">→</kbd> to navigate
+          </span>
+          <a
+            href="#contact"
+            id="lightboxInquireBtn"
+            class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-grotesk font-bold text-xs transition-colors"
+          >
+            Commission Similar
+          </a>
+        </div>
+      </aside>
+    </div>
   </div>
-  <div class="grid" id="grid"></div>
-</main>
-<section class="about">
-  <p>I draw characters, collection art and posters, then build the sites and games around them. Some pieces turn into NFT collections, some into browser games, and some just stay loud on a canvas.</p>
-  <div class="links">
-    <a href="https://x.com/Wrukii" target="_blank" rel="noopener">@Wrukii for art and builds</a>
-  </div>
-</section>
-<footer>© Wrukii. All artwork belongs to the artist.</footer>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Artwork viewer">
-  <button id="x" aria-label="Close">✕</button>
-  <button class="nav" id="prev" aria-label="Previous">‹</button>
-  <img id="li" alt="">
-  <button class="nav" id="next" aria-label="Next">›</button>
-</div>
-<script>
-const S="3344 3343 3214 3189 3182 3165 3152 3134 3126 3115 3066 3075 3019 2977 2961 2946 2924 2796 2792 2791 2260 3346 2200 3348 3349 3350 2032 2028 2070 1997 3355 3356 3357 3358 3359 3360".split(" ").map(n=>"images/IMG_"+n+".png");
-const M=[
-["c s","#9acd32","Goggled holiday inventor"],
-["c s","#ff2a2a","Two horned queens in Santa hats"],
-["c s","#b57bff","Rainbow-winged angel with a fox spirit"],
-["c","#ff1a1a","Cyborg in a red coat"],
-["w","#29b6f6","Six elemental creatures on a mountaintop"],
-["c s","#e040fb","Hooded skeleton mage and pumpkins"],
-["w","#ff7a00","Glitch-edged suit with a halo"],
-["w a","#c6ff00","Black widow on neon graph paper"],
-["c","#ff1030","Demon-masked warrior under a red sun"],
-["w s","#d946ef","Witch with a jack-o'-lantern"],
-["c","#ff5cc8","Pink-bobbed walrus with boba"],
-["c","#14e0c0","Cyber rhino"],
-["c","#ffc400","Pharaoh on a throne"],
-["w","#7a2cff","Gold grills and a pink varsity jacket"],
-["w","#ff1493","Angel, gum-blower and a friend in shades"],
-["c","#19e3ff","Low-poly ape in pixel rain"],
-["w","#ff8a1a","Misfit crew in front of graffiti"],
-["a","#b6ff00","Cubist green mask"],
-["a","#4a2cff","Two overlapping ovals"],
-["a","#8b2be2","Face made of stacked shapes"],
-["c","#ff2a1a","Fiery-haired girl with a gold chain"],
-["c w","#ff9a1a","Box-headed character in a rainbow jacket"],
-["w","#ff1a1a","Red racing car in lightning"],
-["c","#ff4a1a","Oni-masked warrior with a dragon"],
-["c","#9dff1a","Skeleton in a glowing green capsule"],
-["c","#ff6a1a","Long-necked birds in striped suits"],
-["c","#b8741a","Sack-headed figure with button eyes"],
-["c w","#ff7a00","Headless jacket with floating shades"],
-["c","#e040a0","Toucan dandy in feathers and pearls"],
-["c","#6dff3a","Pixel-art green sage under the stars"],
-["c w","#d000ff","Three purple dolphin punks"],
-["c w","#d000ff","Dolphin punk gang with smoke"],
-["c","#ff8a1a","Pixel-art swordsman in black robes"],
-["c","#ff4a00","Six camels in black robes"],
-["c","#ff2a2a","Skull-faced samurai sketch"],
-["c w","#c6ff00","Green goblin conjuring lightning"]
-];
-const F=[["all","All work"],["c","Characters"],["w","Collections and worlds"],["s","Seasonal"],["a","Abstract faces"]];
-const $=id=>document.getElementById(id);
-function glow(c){document.body.style.setProperty('--glow',c)}
-[3,7,16,12].forEach((n,i)=>{const e=$('s'+i);e.src=S[n];e.style.setProperty('--c',M[n][1])});
-$('mq').innerHTML=('<span>Characters ✦ Collections ✦ Posters ✦ Abstract faces ✦ </span>').repeat(8);
-const grid=$('grid'),FIG=[],R=[1.48,1.25,1.5,1.33,1.06,1.44,1.44,1,.88,1.44,1,1,1.44,1.45,1,1,.69,1.44,1.44,1.44,.69,1.44,1.44,.75,.75,1.11,.75,1.44,.75,1,1.44,1.44,1,1.44,.75,1.44];let N=0;
-function layout(){
-  N=innerWidth>=1000?3:innerWidth>=640?2:1;
-  grid.innerHTML='';const cs=[],h=[];
-  for(let k=0;k<N;k++){const c=document.createElement('div');c.className='col';grid.appendChild(c);cs.push(c);h.push(0)}
-  FIG.forEach(f=>{if(f.style.display=='none')return;const k=h.indexOf(Math.min(...h));cs[k].appendChild(f);h[k]+=R[+f.dataset.i]+.2});
-}
-addEventListener('resize',()=>{const n=innerWidth>=1000?3:innerWidth>=640?2:1;if(n!=N)layout()});
-M.forEach((m,i)=>{
-  const f=document.createElement('figure');
-  f.dataset.t=m[0];f.dataset.i=i;f.style.setProperty('--c',m[1]);
-  f.innerHTML=`<button aria-label="Open artwork ${i+1}"><img loading="lazy" src="${S[i]}" alt="${m[2]}"></button>`;
-  const b=f.firstChild;
-  b.onclick=()=>open(i);
-  b.onmouseenter=b.onfocus=()=>glow(m[1]);
-  FIG.push(f);
-});
-layout();
-const chips=$('chips');
-F.forEach((f,k)=>{
-  const b=document.createElement('button');
-  b.textContent=f[1];b.setAttribute('aria-pressed',k==0);
-  b.onclick=()=>{
-    chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));
-    FIG.forEach(fig=>{fig.style.display=(f[0]=='all'||fig.dataset.t.split(' ').includes(f[0]))?'':'none'});layout();
-  };
-  chips.appendChild(b);
-});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.grid figure,h2,.chips,.about p,.links').forEach((el,k)=>{el.classList.add('pop');el.style.setProperty('--pr',(k%2?3:-3)+'deg');if(el.matches('figure'))el.style.setProperty('--d',(k%3)*.09+'s');io.observe(el)});
-let cur=0;
-const vis=()=>FIG.filter(f=>f.style.display!='none').map(f=>+f.dataset.i);
-function open(i){
-  cur=i;const m=M[i];
-  $('li').src=S[i];$('li').alt=m[2];
-  $('lb').style.setProperty('--c',m[1]);glow(m[1]);
-  $('lb').classList.add('on');document.body.style.overflow='hidden';$('x').focus();
-}
-function step(d){const v=vis();open(v[(v.indexOf(cur)+d+v.length)%v.length])}
-function close(){$('lb').classList.remove('on');document.body.style.overflow=''}
-$('x').onclick=close;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('lb').onclick=e=>{if(e.target==$('lb'))close()};
-document.addEventListener('keydown',e=>{
-  if(!$('lb').classList.contains('on'))return;
-  if(e.key=='Escape')close();if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1);
-});
-</script>
+
+  <!-- Application Script -->
+  <script>
+    /**
+     * Verified 10-Piece Portfolio Catalog
+     * Uses exact asset filenames provided by the artist.
+     */
+    const ARTWORKS = [
+      {
+        id: '01',
+        filename: 'image_a36598.png',
+        title: 'Crimson Blaze',
+        category: 'Character Design',
+        medium: 'Digital Character Paint & Cel Shading',
+        tags: ['Streetwear', 'Original Character', 'Neon Gold'],
+        description:
+          'Stylized red-skinned streetwear character with glowing neon-gold chain, green eyes, and fiery ombre hair.',
+      },
+      {
+        id: '02',
+        filename: 'image_7d7b84.png',
+        title: 'XPLODIES // Mindblown',
+        category: 'NFT & Pop Art',
+        medium: 'Surreal Pop Vector & Glow FX',
+        tags: ['XPLODIES', 'Pop Surrealism', '1/1 Edition'],
+        description:
+          'Explosive surreal character art featuring floating sunglasses, liquid magma burst, and dripping gold XPLODIES typography.',
+      },
+      {
+        id: '03',
+        filename: 'image_a9cb11.jpg',
+        title: 'FOMIES // Executive',
+        category: 'NFT & Pop Art',
+        medium: 'Chromatic Glitch & Halftone Noir',
+        tags: ['FOMIES', 'RGB Shift', 'Suit & Halo'],
+        description:
+          'Chromatic-aberration suit character with glowing golden halo, visor shades, and moody crimson/violet lighting.',
+      },
+      {
+        id: '04',
+        filename: 'image_952873.png',
+        title: 'RACERZ #23',
+        category: 'Action & Cyber',
+        medium: 'Mixed-Media Motorsport Key Art',
+        tags: ['Formula Racing', 'Katakana', 'Cyber Glitch'],
+        description:
+          'High-octane F1 racing poster art combining halftone textures, glitch effects, electric lightning, and Japanese katakana typography.',
+      },
+      {
+        id: '05',
+        filename: 'image_79a5fe.png',
+        title: 'Royal Toucan',
+        category: 'Avatars & PFP',
+        medium: 'Textured Collage & Baroque PFP',
+        tags: ['Aristocrat PFP', 'Avian', 'Mixed Texture'],
+        description:
+          'Ornate textured toucan aristocrat wearing a feathered headpiece, pearl choker, and floral velvet suit.',
+      },
+      {
+        id: '06',
+        filename: 'image_6c3cb4.png',
+        title: 'BLOCKSTARDS',
+        category: 'Avatars & PFP',
+        medium: 'Isometric Cell-Shade & Pixel Sprite',
+        tags: ['Techwear', 'Cube-Head', 'PFP Collection'],
+        description:
+          '3D-shaded cube-head character in colorful techwear with floating pixel ghosts against a warm sunset gradient.',
+      },
+      {
+        id: '07',
+        filename: 'image_cfae8e.png',
+        title: 'Frostpunk Tinker',
+        category: 'Character Design',
+        medium: 'Atmospheric Character Illustration',
+        tags: ['Steampunk', 'Holiday Lore', 'Arcane FX'],
+        description:
+          'Steampunk holiday inventor with glowing magenta goggles, brass monocle, and crackling winter electricity.',
+      },
+      {
+        id: '08',
+        filename: 'image_12634a.jpg',
+        title: 'GOBLYNZ',
+        category: 'NFT & Pop Art',
+        medium: 'Psychedelic Liquid Line & Custom Type',
+        tags: ['GOBLYNZ', 'Acid Green', 'Hand Lettering'],
+        description:
+          'Psychedelic lime-green goblin creature framed by swirling neon flames and custom hand-drawn lettering.',
+      },
+      {
+        id: '09',
+        filename: 'image_422b8b.png',
+        title: 'Oni Dragon Warrior',
+        category: 'Action & Cyber',
+        medium: 'Anime Key Art & Mythic Illustration',
+        tags: ['Oni Mask', 'Eastern Dragon', 'Samurai'],
+        description:
+          'Anime-inspired samurai wearing a crimson Oni mask and pauldrons, backed by a fire-breathing Eastern dragon.',
+      },
+      {
+        id: '10',
+        filename: 'image_385b9e.png',
+        title: 'HEADCASE',
+        category: 'Character Design',
+        medium: 'Gritty Textured Linework & Grunge Type',
+        tags: ['HEADCASE', 'Dark Street', 'Button Eyes'],
+        description:
+          'Gritty burlap-stitched scarecrow character with button eyes and distressed green typography.',
+      },
+    ];
+
+    let currentFilter = 'All';
+    let filteredArtworks = [...ARTWORKS];
+    let currentLightboxIndex = 0;
+    let isZoomed = false;
+
+    // DOM Elements
+    const artGrid = document.getElementById('artGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDescription = document.getElementById('lightboxDescription');
+    const lightboxCategoryBadge = document.getElementById('lightboxCategoryBadge');
+    const lightboxCategoryTop = document.getElementById('lightboxCategoryTop');
+    const lightboxIndex = document.getElementById('lightboxIndex');
+    const lightboxFilename = document.getElementById('lightboxFilename');
+    const lightboxMedium = document.getElementById('lightboxMedium');
+    const lightboxTags = document.getElementById('lightboxTags');
+
+    /**
+     * Show non-blocking toast notification
+     */
+    let toastTimeout;
+    function showToast(message) {
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+      toastMessage.textContent = message;
+      toastBanner.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastBanner.classList.add('translate-y-24', 'opacity-0');
+      }, 2800);
+    }
+
+    /**
+     * Copy text safely inside iframe or standard browser
+     */
+    function copyTextToClipboard(text, label) {
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`${label} copied: ${text}`);
+      } catch (err) {
+        showToast(`Could not copy ${label}`);
+      }
+    }
+
+    /**
+     * Category badge accent helper
+     */
+    function getCategoryAccent(category) {
+      switch (category) {
+        case 'Character Design':
+          return 'text-amber-400 bg-amber-500/10 border-amber-500/25';
+        case 'NFT & Pop Art':
+          return 'text-rose-400 bg-rose-500/10 border-rose-500/25';
+        case 'Avatars & PFP':
+          return 'text-cyan-400 bg-cyan-500/10 border-cyan-500/25';
+        case 'Action & Cyber':
+          return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/25';
+        default:
+          return 'text-zinc-300 bg-white/5 border-white/10';
+      }
+    }
+
+    /**
+     * Render Gallery Cards
+     */
+    function renderGallery(category) {
+      currentFilter = category;
+      filteredArtworks =
+        category === 'All'
+          ? [...ARTWORKS]
+          : ARTWORKS.filter((art) => art.category === category);
+
+      artGrid.innerHTML = '';
+
+      filteredArtworks.forEach((art, idx) => {
+        const badgeClasses = getCategoryAccent(art.category);
+
+        const card = document.createElement('article');
+        card.className =
+          'art-card animate-card-in group relative rounded-2xl bg-card border border-white/[0.08] overflow-hidden flex flex-col cursor-pointer';
+        card.style.animationDelay = `${idx * 45}ms`;
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `Inspect ${art.title} (${art.category})`);
+
+        card.innerHTML = `
+          <!-- Artwork Frame -->
+          <div class="relative w-full aspect-[4/5] bg-[#0b0b0e] overflow-hidden">
+            <img
+              src="${art.filename}"
+              alt="${art.title} — ${art.description}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x1000/121216/f59e0b?text=${encodeURIComponent(art.title)}';"
+              class="w-full h-full object-cover object-top"
+            />
+
+            <!-- Top Floating Piece Index & Quick Inspect Pill -->
+            <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
+              <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 backdrop-blur-md border border-white/10 font-grotesk font-bold text-xs text-zinc-200">
+                #${art.id}
+              </span>
+
+              <span class="opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-grotesk font-bold text-xs shadow-lg">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+                Inspect
+              </span>
+            </div>
+
+            <!-- Subtle Bottom Gradient Vignette -->
+            <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-card via-card/40 to-transparent pointer-events-none"></div>
+          </div>
+
+          <!-- Card Metadata Footer -->
+          <div class="p-5 pt-3 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-md border font-grotesk text-[11px] font-semibold tracking-wide ${badgeClasses}">
+                  ${art.category}
+                </span>
+                <span class="font-grotesk text-[11px] text-zinc-500">${art.filename}</span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-white group-hover:text-amber-400 transition-colors">
+                ${art.title}
+              </h3>
+
+              <p class="mt-1.5 text-xs sm:text-sm text-zinc-400 line-clamp-2 leading-relaxed">
+                ${art.description}
+              </p>
+            </div>
+          </div>
+        `;
+
+        // Open Lightbox on click or Enter key
+        card.addEventListener('click', () => openLightbox(idx));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+
+        artGrid.appendChild(card);
+      });
+    }
+
+    /**
+     * Filter Pill Click Handlers
+     */
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selectedCategory = btn.getAttribute('data-filter');
+
+        filterButtons.forEach((b) => {
+          b.classList.remove(
+            'active',
+            'bg-amber-500',
+            'text-zinc-950',
+            'shadow-lg',
+            'shadow-amber-500/20'
+          );
+          b.classList.add('bg-card', 'hover:bg-cardHover', 'text-zinc-300', 'border', 'border-white/10');
+        });
+
+        btn.classList.remove('bg-card', 'hover:bg-cardHover', 'text-zinc-300', 'border', 'border-white/10');
+        btn.classList.add('active', 'bg-amber-500', 'text-zinc-950', 'shadow-lg', 'shadow-amber-500/20');
+
+        renderGallery(selectedCategory);
+      });
+    });
+
+    /**
+     * Lightbox Controls
+     */
+    function updateLightboxContent(index) {
+      currentLightboxIndex = (index + filteredArtworks.length) % filteredArtworks.length;
+      const art = filteredArtworks[currentLightboxIndex];
+
+      // Reset zoom state
+      isZoomed = false;
+      lightboxImage.classList.remove('lightbox-zoomed');
+      lightboxImage.classList.add('lightbox-unzoomed');
+
+      lightboxImage.src = art.filename;
+      lightboxImage.alt = art.title;
+      lightboxImage.onerror = function () {
+        this.onerror = null;
+        this.src = `https://placehold.co/900x1100/121216/f59e0b?text=${encodeURIComponent(art.title)}`;
+      };
+
+      lightboxIndex.textContent = `${art.id} // ${String(filteredArtworks.length).padStart(2, '0')} VIEW`;
+      lightboxCategoryTop.textContent = art.category;
+      lightboxCategoryBadge.textContent = art.category;
+      lightboxTitle.textContent = art.title;
+      lightboxDescription.textContent = art.description;
+      lightboxFilename.textContent = art.filename;
+      lightboxMedium.textContent = art.medium;
+
+      lightboxTags.innerHTML = art.tags
+        .map(
+          (tag) =>
+            `<span class="px-2.5 py-1 rounded-lg bg-obsidian border border-white/10 font-grotesk text-xs text-zinc-300">#${tag}</span>`
+        )
+        .join('');
+    }
+
+    function openLightbox(index) {
+      updateLightboxContent(index);
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function toggleZoom() {
+      isZoomed = !isZoomed;
+      if (isZoomed) {
+        lightboxImage.classList.remove('lightbox-unzoomed');
+        lightboxImage.classList.add('lightbox-zoomed');
+      } else {
+        lightboxImage.classList.remove('lightbox-zoomed');
+        lightboxImage.classList.add('lightbox-unzoomed');
+      }
+    }
+
+    document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+    document.getElementById('prevArtBtn').addEventListener('click', () =>
+      updateLightboxContent(currentLightboxIndex - 1)
+    );
+    document.getElementById('nextArtBtn').addEventListener('click', () =>
+      updateLightboxContent(currentLightboxIndex + 1)
+    );
+    document.getElementById('lightboxZoomBtn').addEventListener('click', toggleZoom);
+    lightboxImage.addEventListener('click', toggleZoom);
+    document.getElementById('lightboxInquireBtn').addEventListener('click', closeLightbox);
+
+    // Keyboard Navigation for Lightbox
+    document.addEventListener('keydown', (e) => {
+      if (lightboxModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') updateLightboxContent(currentLightboxIndex + 1);
+      if (e.key === 'ArrowLeft') updateLightboxContent(currentLightboxIndex - 1);
+      if (e.key.toLowerCase() === 'z') toggleZoom();
+    });
+
+    // Touch Swipe Support in Lightbox
+    let touchStartX = 0;
+    lightboxImage.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      },
+      { passive: true }
+    );
+    lightboxImage.addEventListener(
+      'touchend',
+      (e) => {
+        const touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 45 && !isZoomed) {
+          if (diff > 0) updateLightboxContent(currentLightboxIndex + 1);
+          else updateLightboxContent(currentLightboxIndex - 1);
+        }
+      },
+      { passive: true }
+    );
+
+    // Copy Email & Handle Buttons
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const email = document.getElementById('contactEmailDisplay').textContent.trim();
+      copyTextToClipboard(email, 'Email');
+    });
+
+    document.getElementById('copyHandleBtn').addEventListener('click', () => {
+      const handle = document.getElementById('copyHandleSubtext').textContent.trim();
+      copyTextToClipboard(handle, 'Handle');
+    });
+
+    // Initialize Application
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    renderGallery('All');
+  </script>
 </body>
 </html>
