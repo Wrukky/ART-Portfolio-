@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STUDIO // ARCHIVE — Digital Character & Concept Art Portfolio</title>
+  <title>wru_kii // ARCHIVE — Digital Character &amp; IPFS Art Portfolio</title>
 
-  <!-- Google Fonts: Syne (Display), Space Grotesk (Subheadings/Mono), Inter (Body) -->
+  <!-- Google Fonts: Syne (Display), Space Grotesk (Subheadings), Inter (Body), JetBrains Mono (CIDs) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   />
 
@@ -24,6 +24,7 @@
             display: ['Syne', 'sans-serif'],
             grotesk: ['Space Grotesk', 'sans-serif'],
             sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
             obsidian: '#09090b',
@@ -37,7 +38,7 @@
   </script>
 
   <style>
-    /* Custom Scrollbar & Ambient Grain/Glow Styling */
+    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -58,14 +59,34 @@
       overflow-x: hidden;
     }
 
-    /* Subtle radial ambient glow behind hero */
+    /* Ambient Hero Glow */
     .ambient-glow {
       background: radial-gradient(circle at 20% 15%, rgba(245, 158, 11, 0.14), transparent 40%),
                   radial-gradient(circle at 80% 25%, rgba(225, 29, 72, 0.14), transparent 45%),
                   radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.08), transparent 50%);
     }
 
-    /* Card hover illumination */
+    /* Shimmer Loading Placeholder for IPFS Assets */
+    @keyframes ipfsShimmer {
+      0% {
+        background-position: -200% 0;
+      }
+      100% {
+        background-position: 200% 0;
+      }
+    }
+    .shimmer-placeholder {
+      background: linear-gradient(
+        110deg,
+        #111115 25%,
+        #1c1c24 45%,
+        #111115 65%
+      );
+      background-size: 200% 100%;
+      animation: ipfsShimmer 1.6s linear infinite;
+    }
+
+    /* Card Hover Illumination */
     .art-card {
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -80,13 +101,13 @@
     }
 
     .art-card img {
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
     .art-card:hover img {
       transform: scale(1.05);
     }
 
-    /* Filter animation */
+    /* Filter Entrance Animation */
     @keyframes fadeScaleIn {
       from {
         opacity: 0;
@@ -101,7 +122,7 @@
       animation: fadeScaleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* Lightbox image zoom state */
+    /* Lightbox Image Zoom States */
     .lightbox-zoomed {
       transform: scale(1.65);
       cursor: zoom-out;
@@ -114,7 +135,7 @@
 </head>
 <body class="font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
 
-  <!-- Toast Notification Banner (Replaces alert()) -->
+  <!-- Toast Notification Banner -->
   <div
     id="toastBanner"
     class="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-4 py-3 rounded-xl bg-[#18181f]/95 border border-amber-500/40 text-sm text-zinc-100 shadow-2xl backdrop-blur-md translate-y-24 opacity-0 pointer-events-none transition-all duration-300"
@@ -130,15 +151,15 @@
       <a href="#" class="flex items-center gap-3 group">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 via-rose-600 to-cyan-500 p-[1.5px] shadow-lg shadow-amber-500/10">
           <div class="w-full h-full rounded-[10px] bg-obsidian flex items-center justify-center font-display font-extrabold text-sm tracking-tighter text-white group-hover:text-amber-400 transition-colors">
-            SA
+            WK
           </div>
         </div>
         <div class="flex flex-col">
-          <span id="navBrandName" class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white leading-none">
-            STUDIO // ARCHIVE
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-white leading-none">
+            wru_kii
           </span>
-          <span id="navHandle" class="font-grotesk text-[11px] uppercase tracking-widest text-zinc-400 mt-0.5">
-            @character.vault
+          <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-400 mt-0.5">
+            IPFS VERIFIED VAULT
           </span>
         </div>
       </a>
@@ -150,10 +171,10 @@
         <a href="#contact" class="hover:text-white transition-colors">Contact &amp; Collabs</a>
       </nav>
 
-      <!-- Right Action Buttons -->
+      <!-- Right Action CTA -->
       <div class="flex items-center gap-2.5">
         <a
-          href="#contact"
+          href="mailto:rruks2210@gmail.com?subject=Commission%20%2F%20Collab%20Inquiry%20for%20wru_kii"
           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-xs sm:text-sm font-grotesk font-bold text-zinc-950 shadow-lg shadow-rose-600/20 transition-all"
         >
           Hire / Collab
@@ -166,35 +187,35 @@
   <section class="relative ambient-glow pt-14 pb-12 sm:pt-20 sm:pb-16 border-b border-white/[0.06]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-4xl">
-        <!-- Availability Pill -->
+        <!-- Availability & IPFS Status Pill -->
         <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 mb-6">
           <span class="relative flex h-2.5 w-2.5">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
           </span>
-          <span id="heroBadgeText" class="font-grotesk text-xs font-medium tracking-wider uppercase text-zinc-300">
-            Available for Character Commissions &amp; NFT / IP Art Direction
+          <span class="font-grotesk text-xs font-medium tracking-wider uppercase text-zinc-300">
+            Available for Character Commissions &amp; Web3 / IP Art Direction
           </span>
         </div>
 
         <!-- Main Display Title -->
-        <h1 id="heroTitle" class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.05]">
+        <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.05]">
           Bold Characters.<br />
           <span class="bg-gradient-to-r from-amber-400 via-rose-500 to-cyan-400 bg-clip-text text-transparent">
-            Electric Worlds.
+            Decentralized Worlds.
           </span>
         </h1>
 
-        <!-- Editable Artist Bio -->
-        <p id="heroBio" class="mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
-          Digital illustrator and character designer crafting high-contrast avatars, expressive street-pop figures, and stylized key art built for Web3 collections, gaming IPs, and visual storytelling.
+        <!-- Artist Statement -->
+        <p class="mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed">
+          Digital illustrator and character designer crafting high-contrast avatars, expressive street-pop figures, and stylized key art pinned permanently on IPFS for Web3 collections, gaming IPs, and visual storytelling.
         </p>
 
-        <!-- Stats / Quick Metrics Strip -->
+        <!-- Metrics Strip -->
         <div class="mt-8 pt-8 border-t border-white/[0.07] grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-2xl">
           <div>
             <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">10</div>
-            <div class="font-grotesk text-xs uppercase tracking-wider text-zinc-500 mt-1">Curated Pieces</div>
+            <div class="font-grotesk text-xs uppercase tracking-wider text-zinc-500 mt-1">IPFS Pinned Pieces</div>
           </div>
           <div>
             <div class="font-display font-extrabold text-2xl sm:text-3xl text-amber-400">04</div>
@@ -205,8 +226,8 @@
             <div class="font-grotesk text-xs uppercase tracking-wider text-zinc-500 mt-1">Original Line &amp; Color</div>
           </div>
           <div>
-            <div class="font-display font-extrabold text-2xl sm:text-3xl text-cyan-400">4K+</div>
-            <div class="font-grotesk text-xs uppercase tracking-wider text-zinc-500 mt-1">Master Resolution</div>
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-cyan-400">4x</div>
+            <div class="font-grotesk text-xs uppercase tracking-wider text-zinc-500 mt-1">Gateway Redundancy</div>
           </div>
         </div>
       </div>
@@ -217,7 +238,7 @@
   <main id="work" class="py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-      <!-- Section Header & Interactive Filter Pills -->
+      <!-- Section Header & Category Filter Tabs -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
         <div>
           <span class="font-grotesk text-xs uppercase tracking-[0.2em] text-amber-400 font-semibold">
@@ -246,31 +267,31 @@
           </button>
           <button
             type="button"
-            data-filter="NFT & Pop Art"
+            data-filter="Collections & PFP"
             class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-grotesk font-semibold transition-all cursor-pointer bg-card hover:bg-cardHover text-zinc-300 border border-white/10"
           >
-            NFT &amp; Pop Art
+            Collections &amp; PFP
           </button>
           <button
             type="button"
-            data-filter="Avatars & PFP"
+            data-filter="Illustrations"
             class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-grotesk font-semibold transition-all cursor-pointer bg-card hover:bg-cardHover text-zinc-300 border border-white/10"
           >
-            Avatars &amp; PFP
+            Illustrations
           </button>
           <button
             type="button"
-            data-filter="Action & Cyber"
+            data-filter="Concept Art"
             class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-grotesk font-semibold transition-all cursor-pointer bg-card hover:bg-cardHover text-zinc-300 border border-white/10"
           >
-            Action &amp; Cyber
+            Concept Art
           </button>
         </div>
       </div>
 
-      <!-- Responsive Masonry-Style Art Grid -->
+      <!-- Responsive Art Grid -->
       <div id="artGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        <!-- Artwork cards are dynamically rendered from the verified 10-item catalog -->
+        <!-- Cards rendered dynamically from the 10-CID IPFS catalog -->
       </div>
     </div>
   </main>
@@ -286,7 +307,7 @@
           Built for Distinct Visual Identity
         </h2>
         <p class="mt-3 text-zinc-400 text-sm sm:text-base leading-relaxed">
-          From single hero character concepts to modular trait ecosystems ready for generative deployment, every piece balances bold silhouette readability with vibrant color theory.
+          From single 1/1 collector editions to modular trait ecosystems ready for generative deployment, every piece balances bold silhouette readability with vibrant color theory.
         </p>
       </div>
 
@@ -311,7 +332,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
             </svg>
           </div>
-          <h3 class="font-grotesk font-bold text-lg text-white">Generative PFP Systems</h3>
+          <h3 class="font-grotesk font-bold text-lg text-white">Collections &amp; PFP</h3>
           <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
             Layered, clash-tested trait libraries (headgear, eyewear, outfits, FX) engineered for 1K–10K NFT &amp; avatar drops.
           </p>
@@ -324,9 +345,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
-          <h3 class="font-grotesk font-bold text-lg text-white">Key Art &amp; Posters</h3>
+          <h3 class="font-grotesk font-bold text-lg text-white">Key Illustrations</h3>
           <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-            High-impact promotional illustrations with custom typography, halftone textures, chromatic glitch, and dynamic lighting.
+            High-impact promotional artwork with custom typography, halftone textures, chromatic glitch, and dynamic lighting.
           </p>
         </div>
 
@@ -337,9 +358,9 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
           </div>
-          <h3 class="font-grotesk font-bold text-lg text-white">Web3 &amp; Brand Worlds</h3>
+          <h3 class="font-grotesk font-bold text-lg text-white">Concept Art &amp; IP</h3>
           <p class="mt-2 text-sm text-zinc-400 leading-relaxed">
-            Cohesive visual direction bridging 1/1 collector editions, social banners, merch graphics, and interactive launch sites.
+            Cohesive visual worldbuilding bridging 1/1 IPFS editions, social banners, merch graphics, and interactive launch sites.
           </p>
         </div>
       </div>
@@ -368,9 +389,13 @@
 
             <!-- One-Click Copy Email Box -->
             <div class="mt-6 inline-flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-obsidian/90 border border-white/10">
-              <span id="contactEmailDisplay" class="px-3 py-1.5 font-grotesk text-sm text-zinc-200 select-all">
-                hello@studioarchive.art
-              </span>
+              <a
+                id="contactEmailDisplay"
+                href="mailto:rruks2210@gmail.com"
+                class="px-3 py-1.5 font-mono text-sm text-zinc-200 hover:text-amber-300 transition-colors select-all"
+              >
+                rruks2210@gmail.com
+              </a>
               <button
                 id="copyEmailBtn"
                 type="button"
@@ -387,21 +412,19 @@
           <!-- Social Links Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 min-w-[280px] sm:min-w-[360px]">
             <a
-              id="linkTwitter"
-              href="https://x.com"
+              href="https://x.com/wru_kii"
               target="_blank"
               rel="noopener noreferrer"
               class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-amber-500/40 transition-all group"
             >
               <div>
                 <div class="font-grotesk font-bold text-sm text-white group-hover:text-amber-400 transition-colors">X / Twitter</div>
-                <div id="twitterHandleText" class="text-xs text-zinc-400 mt-0.5">@character.vault</div>
+                <div class="text-xs text-zinc-400 mt-0.5">@wru_kii</div>
               </div>
               <span class="text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all">↗</span>
             </a>
 
             <a
-              id="linkOpensea"
               href="https://opensea.io"
               target="_blank"
               rel="noopener noreferrer"
@@ -415,15 +438,14 @@
             </a>
 
             <a
-              id="linkInstagram"
-              href="https://instagram.com"
+              href="https://instagram.com/wru_kkie"
               target="_blank"
               rel="noopener noreferrer"
               class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-rose-500/40 transition-all group"
             >
               <div>
                 <div class="font-grotesk font-bold text-sm text-white group-hover:text-rose-400 transition-colors">Instagram</div>
-                <div class="text-xs text-zinc-400 mt-0.5">WIPs &amp; Reels</div>
+                <div class="text-xs text-zinc-400 mt-0.5">@wru_kkie</div>
               </div>
               <span class="text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all">↗</span>
             </a>
@@ -435,7 +457,7 @@
             >
               <div>
                 <div class="font-grotesk font-bold text-sm text-white group-hover:text-emerald-400 transition-colors">Copy Handle</div>
-                <div id="copyHandleSubtext" class="text-xs text-zinc-400 mt-0.5">@character.vault</div>
+                <div id="copyHandleSubtext" class="text-xs text-zinc-400 mt-0.5">@wru_kii</div>
               </div>
               <span class="text-xs font-grotesk uppercase tracking-wider text-emerald-400">Copy</span>
             </button>
@@ -445,8 +467,8 @@
 
       <!-- Bottom Copyright Line -->
       <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-        <p>© <span id="currentYear"></span> <span id="footerBrandName">STUDIO // ARCHIVE</span>. All artwork &amp; character IP rights reserved.</p>
-        <p class="font-grotesk">Single-File Portfolio Edition • Ready for Vercel &amp; GitHub Pages</p>
+        <p>© <span id="currentYear"></span> wru_kii. All artwork &amp; character IP rights reserved.</p>
+        <p class="font-mono text-[11px]">IPFS Multi-Gateway Enabled • GitHub Pages &amp; Vercel Ready</p>
       </div>
     </div>
   </footer>
@@ -462,8 +484,8 @@
     <!-- Top Bar -->
     <div class="flex items-center justify-between px-4 sm:px-8 py-4 border-b border-white/10 bg-obsidian/70">
       <div class="flex items-center gap-3">
-        <span id="lightboxIndex" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 font-grotesk font-bold text-xs text-amber-400">
-          01 / 10
+        <span id="lightboxIndex" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 font-mono font-semibold text-xs text-amber-400">
+          IPFS // #01
         </span>
         <span id="lightboxCategoryTop" class="font-grotesk text-xs uppercase tracking-widest text-zinc-400">
           Character Design
@@ -514,13 +536,13 @@
           </svg>
         </button>
 
-        <!-- Full Artwork Image -->
-        <div class="max-h-[65vh] lg:max-h-[82vh] max-w-full flex items-center justify-center overflow-hidden rounded-2xl">
+        <!-- Full Artwork Image with Shimmer Backdrop -->
+        <div id="lightboxStageFrame" class="max-h-[65vh] lg:max-h-[82vh] max-w-full flex items-center justify-center overflow-hidden rounded-2xl shimmer-placeholder">
           <img
             id="lightboxImage"
             src=""
             alt=""
-            class="max-h-[65vh] lg:max-h-[82vh] w-auto object-contain rounded-xl shadow-2xl transition-transform duration-300 lightbox-unzoomed"
+            class="max-h-[65vh] lg:max-h-[82vh] w-auto object-contain rounded-xl shadow-2xl transition-all duration-300 lightbox-unzoomed opacity-0"
           />
         </div>
 
@@ -545,26 +567,40 @@
           </div>
 
           <h3 id="lightboxTitle" class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-4 leading-tight">
-            Artwork Title
+            Piece #01
           </h3>
 
           <p id="lightboxDescription" class="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed">
-            Artwork description goes here.
+            Original digital character artwork pinned on IPFS.
           </p>
 
-          <!-- Technical Specs / Tags -->
-          <div class="mt-6 pt-6 border-t border-white/10 space-y-3 text-xs">
+          <!-- Technical Specs & Copyable IPFS CID Pill -->
+          <div class="mt-6 pt-6 border-t border-white/10 space-y-3.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-zinc-500 font-grotesk uppercase tracking-wider">IPFS CID</span>
+              <button
+                id="copyCidBtn"
+                type="button"
+                title="Click to copy full IPFS CID"
+                class="inline-flex items-center gap-1.5 font-mono text-zinc-200 hover:text-amber-300 bg-obsidian hover:bg-white/[0.06] px-2.5 py-1.5 rounded-lg border border-white/10 hover:border-amber-500/40 transition-colors cursor-pointer"
+              >
+                <span id="lightboxCidShort">bafybei...jcbyu</span>
+                <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+            </div>
             <div class="flex items-center justify-between">
-              <span class="text-zinc-500 font-grotesk uppercase tracking-wider">Asset File</span>
-              <span id="lightboxFilename" class="font-grotesk text-zinc-300 bg-obsidian px-2.5 py-1 rounded-md border border-white/10">file.png</span>
+              <span class="text-zinc-500 font-grotesk uppercase tracking-wider">Active Gateway</span>
+              <span id="lightboxGatewayHost" class="font-mono text-[11px] text-cyan-400">gateway.pinata.cloud</span>
             </div>
             <div class="flex items-center justify-between">
               <span class="text-zinc-500 font-grotesk uppercase tracking-wider">Medium</span>
               <span id="lightboxMedium" class="text-zinc-200 font-medium">Digital Illustration &amp; FX</span>
             </div>
             <div class="flex items-center justify-between">
-              <span class="text-zinc-500 font-grotesk uppercase tracking-wider">Edition</span>
-              <span class="text-emerald-400 font-grotesk font-semibold">Portfolio Master // 1 of 1</span>
+              <span class="text-zinc-500 font-grotesk uppercase tracking-wider">Storage</span>
+              <span class="text-emerald-400 font-grotesk font-semibold">Decentralized // IPFS Pin</span>
             </div>
           </div>
 
@@ -579,7 +615,7 @@
             <kbd class="px-1.5 py-0.5 rounded bg-obsidian border border-white/15 text-zinc-300">→</kbd> to navigate
           </span>
           <a
-            href="#contact"
+            href="mailto:rruks2210@gmail.com?subject=Commission%20Inquiry%20—%20wru_kii"
             id="lightboxInquireBtn"
             class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-grotesk font-bold text-xs transition-colors"
           >
@@ -593,109 +629,118 @@
   <!-- Application Script -->
   <script>
     /**
-     * Verified 10-Piece Portfolio Catalog
-     * Uses exact asset filenames provided by the artist.
+     * Ordered IPFS Public Gateways for Automatic Multi-Gateway Fallback
+     */
+    const IPFS_GATEWAYS = [
+      'https://gateway.pinata.cloud/ipfs/',
+      'https://ipfs.io/ipfs/',
+      'https://dweb.link/ipfs/',
+      'https://w3s.link/ipfs/',
+    ];
+
+    /**
+     * 10-Piece IPFS Portfolio Catalog (Exact Order #01 to #10)
      */
     const ARTWORKS = [
       {
         id: '01',
-        filename: 'image_a36598.png',
-        title: 'Crimson Blaze',
+        cid: 'bafybeic2revrkupesncc4t7jot7erhw4ps6hk4qopr2b3wp3paqmbjcbyu',
+        title: 'Piece #01 // Crimson Vanguard',
         category: 'Character Design',
         medium: 'Digital Character Paint & Cel Shading',
-        tags: ['Streetwear', 'Original Character', 'Neon Gold'],
+        tags: ['IPFS-01', 'Character Design', 'Street Pop'],
         description:
-          'Stylized red-skinned streetwear character with glowing neon-gold chain, green eyes, and fiery ombre hair.',
+          'Bold character study pairing expressive silhouette design, saturated crimson and gold palette work, and crisp cel-shaded linework.',
       },
       {
         id: '02',
-        filename: 'image_7d7b84.png',
-        title: 'XPLODIES // Mindblown',
-        category: 'NFT & Pop Art',
+        cid: 'bafybeigcoiymbpxmsgp4bdxau2f6mfjchvfn25kneu5ogwwqnm77aewjuy',
+        title: 'Piece #02 // Surreal Pop Surge',
+        category: 'Collections & PFP',
         medium: 'Surreal Pop Vector & Glow FX',
-        tags: ['XPLODIES', 'Pop Surrealism', '1/1 Edition'],
+        tags: ['IPFS-02', 'Pop Surrealism', '1/1 Edition'],
         description:
-          'Explosive surreal character art featuring floating sunglasses, liquid magma burst, and dripping gold XPLODIES typography.',
+          'High-energy surrealist character composition combining kinetic burst effects, bold custom lettering, and vibrant neon contrast.',
       },
       {
         id: '03',
-        filename: 'image_a9cb11.jpg',
-        title: 'FOMIES // Executive',
-        category: 'NFT & Pop Art',
+        cid: 'bafkreihixzb4koxvvszomwuhhd7hnkzmgrjnxg2akqwdvu5jhhae2w5qi4',
+        title: 'Piece #03 // Chromatic Halo',
+        category: 'Collections & PFP',
         medium: 'Chromatic Glitch & Halftone Noir',
-        tags: ['FOMIES', 'RGB Shift', 'Suit & Halo'],
+        tags: ['IPFS-03', 'RGB Shift', 'Collector PFP'],
         description:
-          'Chromatic-aberration suit character with glowing golden halo, visor shades, and moody crimson/violet lighting.',
+          'Stylized figure study layered with RGB chromatic aberration, halftone shadow textures, and luminous golden highlights.',
       },
       {
         id: '04',
-        filename: 'image_952873.png',
-        title: 'RACERZ #23',
-        category: 'Action & Cyber',
-        medium: 'Mixed-Media Motorsport Key Art',
-        tags: ['Formula Racing', 'Katakana', 'Cyber Glitch'],
+        cid: 'bafybeiaarkeisbzciih26mjhsahd7sryo3dl43toxggj7sgpafahuahpdq',
+        title: 'Piece #04 // Apex Velocity',
+        category: 'Concept Art',
+        medium: 'Mixed-Media Action Key Art',
+        tags: ['IPFS-04', 'Key Art', 'Cyber Glitch'],
         description:
-          'High-octane F1 racing poster art combining halftone textures, glitch effects, electric lightning, and Japanese katakana typography.',
+          'Dynamic action key art blending speed-driven composition, electric FX overlays, and graphic poster typography.',
       },
       {
         id: '05',
-        filename: 'image_79a5fe.png',
-        title: 'Royal Toucan',
-        category: 'Avatars & PFP',
+        cid: 'bafybeiasi627ofdxdyjn6tnichua5om25ik7e5wrey5hx4ufi5zpxnh7h4',
+        title: 'Piece #05 // Avian Aristocrat',
+        category: 'Collections & PFP',
         medium: 'Textured Collage & Baroque PFP',
-        tags: ['Aristocrat PFP', 'Avian', 'Mixed Texture'],
+        tags: ['IPFS-05', 'Trait Study', 'Mixed Texture'],
         description:
-          'Ornate textured toucan aristocrat wearing a feathered headpiece, pearl choker, and floral velvet suit.',
+          'Ornate character portrait layering rich organic textures, jewel-toned drapery, and intricate accessory detailing.',
       },
       {
         id: '06',
-        filename: 'image_6c3cb4.png',
-        title: 'BLOCKSTARDS',
-        category: 'Avatars & PFP',
-        medium: 'Isometric Cell-Shade & Pixel Sprite',
-        tags: ['Techwear', 'Cube-Head', 'PFP Collection'],
+        cid: 'bafybeigo3zoftxstmhx24eqqt67oss4j7rsfibla3ymfe55gwmiwczq3xq',
+        title: 'Piece #06 // Isometric Nomad',
+        category: 'Collections & PFP',
+        medium: 'Isometric Cell-Shade & Techwear',
+        tags: ['IPFS-06', 'Techwear', 'PFP Series'],
         description:
-          '3D-shaded cube-head character in colorful techwear with floating pixel ghosts against a warm sunset gradient.',
+          'Geometric character design styled in layered streetwear against a warm atmospheric gradient backdrop.',
       },
       {
         id: '07',
-        filename: 'image_cfae8e.png',
-        title: 'Frostpunk Tinker',
+        cid: 'bafybeihwkvzczvgetmqoouzzmpsa34p67wtcoaivgrnhkyevbhh2uadmai',
+        title: 'Piece #07 // Arcane Tinker',
         category: 'Character Design',
         medium: 'Atmospheric Character Illustration',
-        tags: ['Steampunk', 'Holiday Lore', 'Arcane FX'],
+        tags: ['IPFS-07', 'Lore Character', 'Arcane FX'],
         description:
-          'Steampunk holiday inventor with glowing magenta goggles, brass monocle, and crackling winter electricity.',
+          'Narrative character illustration featuring glowing optical gear, crackling energy arcs, and rich environmental lighting.',
       },
       {
         id: '08',
-        filename: 'image_12634a.jpg',
-        title: 'GOBLYNZ',
-        category: 'NFT & Pop Art',
-        medium: 'Psychedelic Liquid Line & Custom Type',
-        tags: ['GOBLYNZ', 'Acid Green', 'Hand Lettering'],
+        cid: 'bafybeied2uub5taqrnznqaggtqo34aqoi4etv4yl7pfo7phcjzcejlc5b4',
+        title: 'Piece #08 // Acid Pyre',
+        category: 'Illustrations',
+        medium: 'Psychedelic Line & Custom Type',
+        tags: ['IPFS-08', 'Acid Palette', 'Hand Lettering'],
         description:
-          'Psychedelic lime-green goblin creature framed by swirling neon flames and custom hand-drawn lettering.',
+          'Psychedelic character illustration framed by swirling liquid flame forms and custom hand-drawn display typography.',
       },
       {
         id: '09',
-        filename: 'image_422b8b.png',
-        title: 'Oni Dragon Warrior',
-        category: 'Action & Cyber',
+        cid: 'bafybeig7ip7qymjx7mypv6y5r7p6si4ciokinqubgzqnblm5dxbrhiikha',
+        title: 'Piece #09 // Mythic Ronin',
+        category: 'Concept Art',
         medium: 'Anime Key Art & Mythic Illustration',
-        tags: ['Oni Mask', 'Eastern Dragon', 'Samurai'],
+        tags: ['IPFS-09', 'Concept Art', 'Mythic'],
         description:
-          'Anime-inspired samurai wearing a crimson Oni mask and pauldrons, backed by a fire-breathing Eastern dragon.',
+          'Anime-inspired warrior concept pairing masked armor aesthetics with sweeping mythological creature motifs.',
       },
       {
         id: '10',
-        filename: 'image_385b9e.png',
-        title: 'HEADCASE',
-        category: 'Character Design',
-        medium: 'Gritty Textured Linework & Grunge Type',
-        tags: ['HEADCASE', 'Dark Street', 'Button Eyes'],
+        cid: 'bafybeihsafyrtf63jqwt5odqod5bb34pxnlmqxindynta3j2o6n4tym3gi',
+        title: 'Piece #10 // Stitched Nocturne',
+        category: 'Illustrations',
+        medium: 'Textured Linework & Grunge Type',
+        tags: ['IPFS-10', 'Dark Pop', 'Illustration'],
         description:
-          'Gritty burlap-stitched scarecrow character with button eyes and distressed green typography.',
+          'Tactile character illustration contrasting stitched fabric textures, bold graphic eyes, and distressed custom lettering.',
       },
     ];
 
@@ -708,18 +753,77 @@
     const artGrid = document.getElementById('artGrid');
     const filterButtons = document.querySelectorAll('.filter-btn');
     const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxStageFrame = document.getElementById('lightboxStageFrame');
     const lightboxImage = document.getElementById('lightboxImage');
     const lightboxTitle = document.getElementById('lightboxTitle');
     const lightboxDescription = document.getElementById('lightboxDescription');
     const lightboxCategoryBadge = document.getElementById('lightboxCategoryBadge');
     const lightboxCategoryTop = document.getElementById('lightboxCategoryTop');
     const lightboxIndex = document.getElementById('lightboxIndex');
-    const lightboxFilename = document.getElementById('lightboxFilename');
+    const lightboxCidShort = document.getElementById('lightboxCidShort');
+    const lightboxGatewayHost = document.getElementById('lightboxGatewayHost');
     const lightboxMedium = document.getElementById('lightboxMedium');
     const lightboxTags = document.getElementById('lightboxTags');
 
     /**
-     * Show non-blocking toast notification
+     * Format a full IPFS CID into a clean short hash (e.g., bafybei...jcbyu)
+     */
+    function formatShortCid(cid) {
+      if (!cid || cid.length < 14) return cid;
+      return `${cid.slice(0, 7)}...${cid.slice(-5)}`;
+    }
+
+    /**
+     * Attach automatic multi-gateway IPFS fallback & shimmer removal to any <img>
+     */
+    function attachIpfsLoader(imgEl, cid, wrapperEl, onGatewayChange) {
+      const normalizedCid = cid.trim().toLowerCase();
+      let gatewayIndex = 0;
+
+      const loadFromGateway = (idx) => {
+        const gatewayBase = IPFS_GATEWAYS[idx];
+        imgEl.dataset.gatewayIndex = String(idx);
+        if (onGatewayChange) {
+          try {
+            onGatewayChange(new URL(gatewayBase).hostname);
+          } catch (_) {
+            onGatewayChange(gatewayBase);
+          }
+        }
+        imgEl.src = `${gatewayBase}${normalizedCid}`;
+      };
+
+      imgEl.onload = () => {
+        imgEl.classList.remove('opacity-0');
+        imgEl.classList.add('opacity-100');
+        if (wrapperEl) {
+          wrapperEl.classList.remove('shimmer-placeholder');
+        }
+      };
+
+      imgEl.onerror = () => {
+        gatewayIndex += 1;
+        if (gatewayIndex < IPFS_GATEWAYS.length) {
+          loadFromGateway(gatewayIndex);
+        } else {
+          // Final fallback SVG placeholder if all 4 gateways fail
+          imgEl.onerror = null;
+          imgEl.classList.remove('opacity-0');
+          imgEl.classList.add('opacity-100');
+          if (wrapperEl) {
+            wrapperEl.classList.remove('shimmer-placeholder');
+          }
+          imgEl.src = `https://placehold.co/800x1000/121216/f59e0b?text=${encodeURIComponent(
+            'IPFS // ' + formatShortCid(normalizedCid)
+          )}`;
+        }
+      };
+
+      loadFromGateway(0);
+    }
+
+    /**
+     * Non-blocking Toast Banner
      */
     let toastTimeout;
     function showToast(message) {
@@ -734,7 +838,7 @@
     }
 
     /**
-     * Copy text safely inside iframe or standard browser
+     * Copy Text Safely (Works inside sandboxed iframes & standard browsers)
      */
     function copyTextToClipboard(text, label) {
       try {
@@ -753,17 +857,17 @@
     }
 
     /**
-     * Category badge accent helper
+     * Category Badge Color Accent Helper
      */
     function getCategoryAccent(category) {
       switch (category) {
         case 'Character Design':
           return 'text-amber-400 bg-amber-500/10 border-amber-500/25';
-        case 'NFT & Pop Art':
+        case 'Collections & PFP':
           return 'text-rose-400 bg-rose-500/10 border-rose-500/25';
-        case 'Avatars & PFP':
+        case 'Illustrations':
           return 'text-cyan-400 bg-cyan-500/10 border-cyan-500/25';
-        case 'Action & Cyber':
+        case 'Concept Art':
           return 'text-emerald-400 bg-emerald-500/10 border-emerald-500/25';
         default:
           return 'text-zinc-300 bg-white/5 border-white/10';
@@ -784,6 +888,7 @@
 
       filteredArtworks.forEach((art, idx) => {
         const badgeClasses = getCategoryAccent(art.category);
+        const shortCid = formatShortCid(art.cid);
 
         const card = document.createElement('article');
         card.className =
@@ -794,20 +899,18 @@
         card.setAttribute('aria-label', `Inspect ${art.title} (${art.category})`);
 
         card.innerHTML = `
-          <!-- Artwork Frame -->
-          <div class="relative w-full aspect-[4/5] bg-[#0b0b0e] overflow-hidden">
+          <!-- Artwork Frame with Shimmer Loading State -->
+          <div class="img-frame relative w-full aspect-[4/5] bg-[#0b0b0e] overflow-hidden shimmer-placeholder">
             <img
-              src="${art.filename}"
               alt="${art.title} — ${art.description}"
               loading="lazy"
-              onerror="this.onerror=null;this.src='https://placehold.co/800x1000/121216/f59e0b?text=${encodeURIComponent(art.title)}';"
-              class="w-full h-full object-cover object-top"
+              class="w-full h-full object-cover object-top opacity-0"
             />
 
-            <!-- Top Floating Piece Index & Quick Inspect Pill -->
+            <!-- Top Floating IPFS Index Badge & Inspect Pill -->
             <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none">
-              <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 backdrop-blur-md border border-white/10 font-grotesk font-bold text-xs text-zinc-200">
-                #${art.id}
+              <span class="px-2.5 py-1 rounded-lg bg-obsidian/80 backdrop-blur-md border border-white/10 font-mono font-semibold text-[11px] text-zinc-200">
+                IPFS // #${art.id}
               </span>
 
               <span class="opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 text-zinc-950 font-grotesk font-bold text-xs shadow-lg">
@@ -830,7 +933,7 @@
                 <span class="inline-block px-2.5 py-0.5 rounded-md border font-grotesk text-[11px] font-semibold tracking-wide ${badgeClasses}">
                   ${art.category}
                 </span>
-                <span class="font-grotesk text-[11px] text-zinc-500">${art.filename}</span>
+                <span class="font-mono text-[11px] text-zinc-500">${shortCid}</span>
               </div>
 
               <h3 class="font-display font-bold text-xl text-white group-hover:text-amber-400 transition-colors">
@@ -843,6 +946,11 @@
             </div>
           </div>
         `;
+
+        // Wire multi-gateway IPFS loader
+        const imgEl = card.querySelector('img');
+        const frameEl = card.querySelector('.img-frame');
+        attachIpfsLoader(imgEl, art.cid, frameEl);
 
         // Open Lightbox on click or Enter key
         card.addEventListener('click', () => openLightbox(idx));
@@ -889,24 +997,26 @@
       currentLightboxIndex = (index + filteredArtworks.length) % filteredArtworks.length;
       const art = filteredArtworks[currentLightboxIndex];
 
-      // Reset zoom state
+      // Reset zoom & shimmer state
       isZoomed = false;
-      lightboxImage.classList.remove('lightbox-zoomed');
-      lightboxImage.classList.add('lightbox-unzoomed');
+      lightboxImage.classList.remove('lightbox-zoomed', 'opacity-100');
+      lightboxImage.classList.add('lightbox-unzoomed', 'opacity-0');
+      lightboxStageFrame.classList.add('shimmer-placeholder');
 
-      lightboxImage.src = art.filename;
+      attachIpfsLoader(lightboxImage, art.cid, lightboxStageFrame, (host) => {
+        lightboxGatewayHost.textContent = host;
+      });
+
       lightboxImage.alt = art.title;
-      lightboxImage.onerror = function () {
-        this.onerror = null;
-        this.src = `https://placehold.co/900x1100/121216/f59e0b?text=${encodeURIComponent(art.title)}`;
-      };
-
-      lightboxIndex.textContent = `${art.id} // ${String(filteredArtworks.length).padStart(2, '0')} VIEW`;
+      lightboxIndex.textContent = `IPFS // #${art.id} (${String(currentLightboxIndex + 1).padStart(
+        2,
+        '0'
+      )}/${String(filteredArtworks.length).padStart(2, '0')})`;
       lightboxCategoryTop.textContent = art.category;
       lightboxCategoryBadge.textContent = art.category;
       lightboxTitle.textContent = art.title;
       lightboxDescription.textContent = art.description;
-      lightboxFilename.textContent = art.filename;
+      lightboxCidShort.textContent = formatShortCid(art.cid);
       lightboxMedium.textContent = art.medium;
 
       lightboxTags.innerHTML = art.tags
@@ -951,6 +1061,14 @@
     document.getElementById('lightboxZoomBtn').addEventListener('click', toggleZoom);
     lightboxImage.addEventListener('click', toggleZoom);
     document.getElementById('lightboxInquireBtn').addEventListener('click', closeLightbox);
+
+    // Copy Full IPFS CID from Lightbox Pill
+    document.getElementById('copyCidBtn').addEventListener('click', () => {
+      const activeArt = filteredArtworks[currentLightboxIndex];
+      if (activeArt) {
+        copyTextToClipboard(activeArt.cid, 'IPFS CID');
+      }
+    });
 
     // Keyboard Navigation for Lightbox
     document.addEventListener('keydown', (e) => {
